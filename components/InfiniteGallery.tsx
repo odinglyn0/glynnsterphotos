@@ -134,12 +134,14 @@ function ImagePlane({
 	scale,
 	material,
 	onClick,
+	isMobile,
 }: {
 	texture: THREE.Texture;
 	position: [number, number, number];
 	scale: [number, number, number];
 	material: THREE.ShaderMaterial;
 	onClick?: () => void;
+	isMobile?: boolean;
 }) {
 	const meshRef = useRef<THREE.Mesh>(null);
 	const [isHovered, setIsHovered] = useState(false);
@@ -157,8 +159,8 @@ function ImagePlane({
 			position={position}
 			scale={scale}
 			material={material}
-			onPointerEnter={() => setIsHovered(true)}
-			onPointerLeave={() => setIsHovered(false)}
+			onPointerEnter={() => !isMobile && setIsHovered(true)}
+			onPointerLeave={() => !isMobile && setIsHovered(false)}
 			onClick={(e) => {
 				e.stopPropagation();
 				onClick?.();
@@ -183,7 +185,8 @@ function GalleryScene({
 		maxBlur: 3.0,
 	},
 	onImageClick,
-}: Omit<InfiniteGalleryProps, 'className' | 'style'> & { onImageClick: (src: string) => void }) {
+	isMobile,
+}: Omit<InfiniteGalleryProps, 'className' | 'style'> & { onImageClick: (src: string) => void; isMobile?: boolean }) {
 	const [scrollVelocity, setScrollVelocity] = useState(0);
 	const [autoPlay, setAutoPlay] = useState(true);
 	const lastInteraction = useRef(Date.now());
@@ -406,6 +409,17 @@ function GalleryScene({
 		}
 	});
 
+	const handleImageClick = useCallback((src: string) => {
+		if (isMobile) {
+			// Random velocity boost between 15 and 35 for a nice forward shoot effect
+			const randomVelocity = 15 + Math.random() * 20;
+			setScrollVelocity((prev) => prev + randomVelocity);
+			setAutoPlay(false);
+			lastInteraction.current = Date.now();
+		}
+		onImageClick(src);
+	}, [isMobile, onImageClick]);
+
 	if (normalizedImages.length === 0 || textures.length === 0) return null;
 
 	return (
@@ -427,7 +441,8 @@ function GalleryScene({
 						position={[plane.x, plane.y, worldZ]}
 						scale={scale}
 						material={material}
-						onClick={() => onImageClick(normalizedImages[plane.imageIndex].src)}
+						onClick={() => handleImageClick(normalizedImages[plane.imageIndex].src)}
+						isMobile={isMobile}
 					/>
 				);
 			})}
@@ -488,8 +503,18 @@ export default function InfiniteGallery({
 }: InfiniteGalleryProps) {
 	const [webglSupported, setWebglSupported] = useState(true);
 	const [selectedImage, setSelectedImage] = useState<string | null>(null);
+	const [isMobile, setIsMobile] = useState(false);
 
 	const [secureImages, setSecureImages] = useState<ImageItem[]>(images);
+
+	useEffect(() => {
+		const checkMobile = () => {
+			setIsMobile('ontouchstart' in window || navigator.maxTouchPoints > 0);
+		};
+		checkMobile();
+		window.addEventListener('resize', checkMobile);
+		return () => window.removeEventListener('resize', checkMobile);
+	}, []);
 
 	useEffect(() => {
 		try {
@@ -547,7 +572,8 @@ export default function InfiniteGallery({
 						images={secureImages} 
 						fadeSettings={fadeSettings} 
 						blurSettings={blurSettings} 
-						onImageClick={setSelectedImage} 
+						onImageClick={setSelectedImage}
+						isMobile={isMobile}
 					/>
 				)}
 			</Canvas>
