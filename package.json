@@ -1,0 +1,45 @@
+{
+  "name": "glynnsterphotos",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build --turbopack",
+    "dev": "next dev --turbopack",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@datadome/module-nextjs": "^1.1.5",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@react-three/drei": "latest",
+    "@react-three/fiber": "latest",
+    "@react-three/postprocessing": "^3.0.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "expo": "latest",
+    "expo-asset": "latest",
+    "expo-file-system": "latest",
+    "expo-gl": "latest",
+    "fflate": "^0.8.2",
+    "framer-motion": "^12.23.26",
+    "lucide-react": "^0.454.0",
+    "next": "16.0.10",
+    "posthog-js": "^1.302.2",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-native": "latest",
+    "tailwind-merge": "^2.5.5",
+    "tailwindcss-animate": "^1.0.7",
+    "three": "latest",
+    "vercel": "^49.1.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "adm-zip": "^0.5.16",
+    "postcss": "^8.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
