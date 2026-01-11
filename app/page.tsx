@@ -1,9 +1,6 @@
 import InfiniteGallery from "@/components/InfiniteGallery"
-import { IntercomProvider } from "@/components/intercom-provider"
 import { WebGLBackground } from "@/components/webgl-bg"
-import { CopyrightRenderer } from "@/components/copyright-renderer"
 import { InfoRenderer } from "@/components/info-renderer"
-import Link from "next/link"
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -57,7 +54,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen ">
-      <IntercomProvider />
       <InfiniteGallery
         images={sampleImages}
         speed={2.1}
@@ -88,13 +84,6 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="text-center fixed bottom-10 left-0 right-0 font-mono uppercase text-[11px] font-semibold">
-        <CopyrightRenderer />
-        <br />
-        <Link href="/license" className=" opacity-60 hover:opacity-100 transition-opacity">All rights reserved.</Link>
-        <br />
-        <Link href="/cookies" className=" opacity-60 hover:opacity-100 transition-opacity">Cookies</Link>
-      </div>
       <WebGLBackground />
     </main>
   )

@@ -6,6 +6,9 @@ import { DataDomeProvider } from '@/components/datadome-provider';
 import { CookieBanner } from '@/components/cookie-banner';
 import { SecureBoot } from '@/components/secure-boot';
 import { AssetLoader } from '@/components/asset-loader';
+import { IntercomProvider } from '@/components/intercom-provider';
+import { SpinnerNav } from '@/components/spinner-nav';
+import { CopyrightRenderer } from '@/components/copyright-renderer';
 
 const geistMono = Geist_Mono({
 	variable: '--font-geist-mono',
@@ -92,12 +95,17 @@ export default function RootLayout({
 			>
 				<PostHogProvider>
 					<DataDomeProvider />
+					<IntercomProvider />
 					<div suppressHydrationWarning>
 						<SecureBoot />
 					</div>
 					<AssetLoader />
 					{children}
 					<CookieBanner />
+					<SpinnerNav />
+					<div className="text-center fixed bottom-10 left-0 right-0 font-mono uppercase text-[11px] font-semibold pointer-events-none">
+						<CopyrightRenderer />
+					</div>
 				</PostHogProvider>
 			</body>
 		</html>
