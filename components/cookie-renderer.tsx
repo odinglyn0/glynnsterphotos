@@ -47,7 +47,7 @@ export function CookieRenderer() {
       const items = [
           {
           title: 'DataDome',
-          desc: 'Insanely overengineered bot protection/security service to keep the website free from ciaran togher\'s spamming.',
+          desc: 'Bot protection/security service.',
           meta: 'Essential/Functional'
         },
         {
