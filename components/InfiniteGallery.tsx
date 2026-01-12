@@ -411,7 +411,6 @@ function GalleryScene({
 
 	const handleImageClick = useCallback((src: string) => {
 		if (isMobile) {
-			// Random velocity boost between 15 and 35 for a nice forward shoot effect
 			const randomVelocity = 15 + Math.random() * 20;
 			setScrollVelocity((prev) => prev + randomVelocity);
 			setAutoPlay(false);

@@ -76,7 +76,6 @@ export function SpinnerNav() {
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const target = e.target as HTMLElement
-    // Only handle touch on the spinner container, not on links
     if (target.tagName === 'A') return
     lastTouchRef.current = e.touches[0].clientY
   }
@@ -85,15 +84,13 @@ export function SpinnerNav() {
     if (lastTouchRef.current === null) return
     
     const target = e.target as HTMLElement
-    // Only prevent default on the spinner container, not on links
     if (target.tagName !== 'A') {
       e.preventDefault()
     }
     
     const touchCurrent = e.touches[0].clientY
     const diff = lastTouchRef.current - touchCurrent
-    
-    // Smoother rotation with better sensitivity
+
     setRotation((prev) => prev - diff * 0.8)
     lastTouchRef.current = touchCurrent
   }
@@ -101,8 +98,7 @@ export function SpinnerNav() {
   const handleTouchEnd = () => {
     if (lastTouchRef.current === null) return
     lastTouchRef.current = null
-    
-    // Snap to nearest item
+
     const nearestIndex = Math.round(-rotation / 80)
     const snappedRotation = -nearestIndex * 80
     setRotation(snappedRotation)
@@ -111,10 +107,8 @@ export function SpinnerNav() {
   }
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {
-    // Find the target page index
     const targetIndex = pages.findIndex(page => page.path === targetPath)
     if (targetIndex !== -1) {
-      // Set rotation to the target immediately to prevent jumping
       setRotation(-targetIndex * 80)
     }
     
@@ -123,7 +117,6 @@ export function SpinnerNav() {
     }
   }
 
-  // Mobile hamburger menu
   if (isMobile) {
     return (
       <>
@@ -203,7 +196,6 @@ export function SpinnerNav() {
     )
   }
 
-  // Desktop version
   return (
     <div 
       ref={containerRef}
