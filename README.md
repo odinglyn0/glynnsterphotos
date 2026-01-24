@@ -111,7 +111,7 @@ pnpm start
 
 ## Author
 
-**Odin Glynn-Martin** - Photographer based in Ballinrobe, Ireland
+**Odin Glynn-Martin** - Thats me!
 
 - Website: [odinglynn.com](https://odinglynn.com)
 
