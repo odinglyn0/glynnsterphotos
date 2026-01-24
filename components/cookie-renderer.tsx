@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 
+const isDataDomeEnabled = process.env.NEXT_PUBLIC_DATADOME_ENABLED === 'true';
+
 export function CookieRenderer() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -45,11 +47,11 @@ export function CookieRenderer() {
       }
 
       const items = [
-          {
+        ...(isDataDomeEnabled ? [{
           title: 'DataDome',
           desc: 'Bot protection/security service.',
           meta: 'Essential/Functional'
-        },
+        }] : []),
         {
           title: 'Cloudflare',
           desc: 'CDN provider used for blocking people i dont like and it does analytics.',
